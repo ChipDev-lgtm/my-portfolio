@@ -1,0 +1,913 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Ahmad Hayat - Cybersecurity Semiconductor Innovation</title>
+      <style>
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+          
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+
+          body {
+              font-family: 'Inter', sans-serif;
+              background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1e3a8a 100%);
+              min-height: 100vh;
+              color: white;
+              overflow-x: hidden;
+          }
+
+          /* Animated Background */
+          .background-container {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              z-index: -2;
+              overflow: hidden;
+          }
+
+          .gradient-orb {
+              position: absolute;
+              border-radius: 50%;
+              filter: blur(80px);
+              opacity: 0.3;
+              animation: float 12s ease-in-out infinite;
+          }
+
+          .orb-1 {
+              width: 400px;
+              height: 400px;
+              background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+              top: 20%;
+              left: 10%;
+              animation-delay: 0s;
+          }
+
+          .orb-2 {
+              width: 500px;
+              height: 500px;
+              background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+              top: 50%;
+              right: 15%;
+              animation-delay: 4s;
+          }
+
+          .orb-3 {
+              width: 350px;
+              height: 350px;
+              background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+              bottom: 10%;
+              left: 20%;
+              animation-delay: 8s;
+          }
+
+          /* Hero Section */
+          .hero {
+              min-height: 100vh;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+              padding: 2rem;
+              position: relative;
+          }
+
+          .hero-content {
+              max-width: 1000px;
+              z-index: 2;
+          }
+
+          /* Profile Picture */
+          .profile-container {
+              margin-bottom: 2rem;
+          }
+
+          .profile-picture {
+              width: 180px;
+              height: 180px;
+              margin: 0 auto;
+              border-radius: 50%;
+              background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+              border: 4px solid rgba(255, 255, 255, 0.3);
+              backdrop-filter: blur(20px);
+              box-shadow: 
+                  0 0 60px rgba(59, 130, 246, 0.4),
+                  inset 0 0 60px rgba(255, 255, 255, 0.1);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              animation: profileFloat 4s ease-in-out infinite;
+              position: relative;
+              overflow: hidden;
+          }
+
+          .profile-placeholder {
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(255, 255, 255, 0.1);
+              border-radius: 50%;
+          }
+
+          .academic-title {
+              font-size: 1.1rem;
+              color: #94a3b8;
+              font-weight: 500;
+              margin-bottom: 2rem;
+              letter-spacing: 1px;
+          }
+
+          .hero-name {
+              font-size: 3.5rem;
+              font-weight: 800;
+              background: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #8b5cf6 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              margin-bottom: 1rem;
+              animation: glowPulse 3s ease-in-out infinite alternate;
+          }
+
+          .hero-title {
+              font-size: 2.5rem;
+              font-weight: 700;
+              color: white;
+              margin-bottom: 1rem;
+              line-height: 1.2;
+          }
+
+          .hero-subtitle {
+              font-size: 1.3rem;
+              color: #94a3b8;
+              font-weight: 400;
+              margin-bottom: 3rem;
+              line-height: 1.4;
+          }
+
+          .chip-visual {
+              width: 200px;
+              height: 200px;
+              margin: 0 auto 2rem;
+              position: relative;
+              animation: chipFloat 6s ease-in-out infinite;
+          }
+
+          .chip-main {
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+              border: 2px solid rgba(255, 255, 255, 0.3);
+              border-radius: 25px;
+              backdrop-filter: blur(20px);
+              box-shadow: 
+                  0 0 60px rgba(59, 130, 246, 0.4),
+                  inset 0 0 60px rgba(255, 255, 255, 0.1);
+              position: relative;
+              overflow: hidden;
+          }
+
+          .chip-circuit {
+              position: absolute;
+              width: 100%;
+              height: 100%;
+              background-image: 
+                  linear-gradient(90deg, rgba(59, 130, 246, 0.4) 1px, transparent 1px),
+                  linear-gradient(rgba(59, 130, 246, 0.4) 1px, transparent 1px);
+              background-size: 15px 15px;
+              border-radius: 23px;
+          }
+
+          .chip-glow {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 60px;
+              height: 60px;
+              background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+              border-radius: 50%;
+              animation: pulse 2s ease-in-out infinite;
+          }
+
+          /* Section Styling */
+          .section {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 4rem 2rem;
+              opacity: 0;
+              transform: translateY(50px);
+              animation: slideInUp 0.8s ease-out forwards;
+          }
+
+          .section:nth-child(2) { animation-delay: 0.2s; }
+          .section:nth-child(3) { animation-delay: 0.4s; }
+          .section:nth-child(4) { animation-delay: 0.6s; }
+          .section:nth-child(5) { animation-delay: 0.8s; }
+          .section:nth-child(6) { animation-delay: 1.0s; }
+          .section:nth-child(7) { animation-delay: 1.2s; }
+
+          .section-header {
+              display: flex;
+              align-items: center;
+              margin-bottom: 3rem;
+          }
+
+          .section-icon {
+              width: 80px;
+              height: 80px;
+              background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              border-radius: 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 2rem;
+              margin-right: 2rem;
+              backdrop-filter: blur(20px);
+              box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+              animation: iconFloat 4s ease-in-out infinite;
+          }
+
+          .section-title {
+              font-size: 2.5rem;
+              font-weight: 700;
+              background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+          }
+
+          .glass-card {
+              background: rgba(255, 255, 255, 0.05);
+              backdrop-filter: blur(30px);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 20px;
+              padding: 2.5rem;
+              margin-bottom: 2rem;
+              box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+              transition: all 0.3s ease;
+              position: relative;
+              overflow: hidden;
+          }
+
+          .glass-card::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: -100%;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+              transition: left 0.5s ease;
+          }
+
+          .glass-card:hover::before {
+              left: 100%;
+          }
+
+          .glass-card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 30px 80px rgba(59, 130, 246, 0.2);
+          }
+
+          /* Problem Statement */
+          .problem-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .problem-item {
+              background: rgba(239, 68, 68, 0.1);
+              border: 1px solid rgba(239, 68, 68, 0.3);
+              border-radius: 15px;
+              padding: 2rem;
+              text-align: center;
+              transition: all 0.3s ease;
+          }
+
+          .problem-item:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+          }
+
+          .problem-icon {
+              font-size: 3rem;
+              margin-bottom: 1rem;
+          }
+
+          /* Solution Features */
+          .solution-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .solution-item {
+              background: rgba(34, 197, 94, 0.1);
+              border: 1px solid rgba(34, 197, 94, 0.3);
+              border-radius: 15px;
+              padding: 2rem;
+              text-align: center;
+              transition: all 0.3s ease;
+          }
+
+          .solution-item:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+          }
+
+          /* Key Features */
+          .features-container {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .feature-card {
+              background: rgba(59, 130, 246, 0.1);
+              border: 1px solid rgba(59, 130, 246, 0.3);
+              border-radius: 20px;
+              padding: 2.5rem;
+              transition: all 0.3s ease;
+          }
+
+          .feature-card:hover {
+              transform: translateY(-15px);
+              box-shadow: 0 25px 50px rgba(59, 130, 246, 0.3);
+          }
+
+          .feature-header {
+              display: flex;
+              align-items: center;
+              margin-bottom: 1.5rem;
+          }
+
+          .feature-icon {
+              width: 60px;
+              height: 60px;
+              background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+              border-radius: 15px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.5rem;
+              margin-right: 1rem;
+          }
+
+          /* Goals Section */
+          .goals-container {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .goal-card {
+              padding: 2rem;
+              border-radius: 20px;
+              text-align: center;
+              transition: all 0.3s ease;
+          }
+
+          .primary-goal {
+              background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+              border: 2px solid rgba(59, 130, 246, 0.5);
+          }
+
+          .secondary-goal {
+              background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+              border: 2px solid rgba(139, 92, 246, 0.5);
+          }
+
+          /* Target Customers */
+          .customers-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .customer-card {
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 15px;
+              padding: 2rem;
+              text-align: center;
+              transition: all 0.3s ease;
+          }
+
+          .customer-card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+          }
+
+          /* Competitors */
+          .competitors-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 2rem;
+              margin-top: 2rem;
+          }
+
+          .competitor-card {
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 15px;
+              padding: 2rem;
+              text-align: center;
+              transition: all 0.3s ease;
+          }
+
+          .competitor-card:hover {
+              transform: translateY(-10px);
+              box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+          }
+
+          .competitor-logo {
+              width: 80px;
+              height: 80px;
+              border-radius: 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin: 0 auto 1rem;
+              font-size: 2rem;
+              transition: all 0.3s ease;
+          }
+
+          .apple-logo {
+              background: linear-gradient(135deg, #000000 0%, #333333 100%);
+              color: #ffffff;
+          }
+
+          .intel-logo {
+              background: linear-gradient(135deg, #0071c5 0%, #0054a3 100%);
+              color: #ffffff;
+          }
+
+          .qualcomm-logo {
+              background: linear-gradient(135deg, #3253dc 0%, #1e40af 100%);
+              color: #ffffff;
+          }
+
+          .competitor-card:hover .competitor-logo {
+              transform: scale(1.1);
+              box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+          }
+
+          /* Footer */
+          .footer {
+              background: rgba(0, 0, 0, 0.3);
+              backdrop-filter: blur(30px);
+              border-top: 1px solid rgba(255, 255, 255, 0.1);
+              padding: 3rem 0;
+              text-align: center;
+              margin-top: 4rem;
+          }
+
+          .footer-content {
+              max-width: 800px;
+              margin: 0 auto;
+              padding: 0 2rem;
+          }
+
+          .footer-quote {
+              font-size: 1.5rem;
+              font-weight: 600;
+              background: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #8b5cf6 100%);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+              margin-bottom: 1rem;
+          }
+
+          .footer-author {
+              font-size: 1.1rem;
+              color: #94a3b8;
+          }
+
+          /* Animations */
+          @keyframes float {
+              0%, 100% { transform: translateY(0px) rotate(0deg); }
+              50% { transform: translateY(-30px) rotate(5deg); }
+          }
+
+          @keyframes glowPulse {
+              0% { text-shadow: 0 0 30px rgba(59, 130, 246, 0.5); }
+              100% { text-shadow: 0 0 50px rgba(59, 130, 246, 0.8), 0 0 80px rgba(139, 92, 246, 0.4); }
+          }
+
+          @keyframes slideInUp {
+              to {
+                  opacity: 1;
+                  transform: translateY(0);
+              }
+          }
+
+          @keyframes chipFloat {
+              0%, 100% { transform: translateY(0px) rotateY(0deg); }
+              50% { transform: translateY(-20px) rotateY(180deg); }
+          }
+
+          @keyframes iconFloat {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-10px); }
+          }
+
+          @keyframes pulse {
+              0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+              50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+          }
+
+          @keyframes profileFloat {
+              0%, 100% { transform: translateY(0px) scale(1); }
+              50% { transform: translateY(-10px) scale(1.05); }
+          }
+
+          /* Responsive Design */
+          @media (max-width: 768px) {
+              .hero-name { font-size: 2.5rem; }
+              .hero-title { font-size: 2rem; }
+              .hero-subtitle { font-size: 1.1rem; }
+              .section { padding: 2rem 1rem; }
+              .section-title { font-size: 2rem; }
+              .goals-container { grid-template-columns: 1fr; }
+              .section-header { flex-direction: column; text-align: center; }
+              .section-icon { margin-right: 0; margin-bottom: 1rem; }
+          }
+      </style>
+  </head>
+  <body>
+      <!-- Animated Background -->
+      <div class="background-container">
+          <div class="gradient-orb orb-1"></div>
+          <div class="gradient-orb orb-2"></div>
+          <div class="gradient-orb orb-3"></div>
+      </div>
+
+      <!-- Hero Section -->
+      <section class="hero">
+          <div class="hero-content">
+              <!-- Profile Picture -->
+              <div class="profile-container">
+                  <div class="profile-picture">
+                      <img src="file:///Users/ahmad/Desktop/Screenshot%202025-04-25%20at%2012.46.30%E2%80%AFAM.png" 
+                          alt="Ahmad Hayat Profile Picture" 
+                          style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                  </div>
+              </div>
+              
+              <h1 class="hero-name">Ahmad Hayat</h1>
+              <p class="academic-title">Semiconductor Research Specialist | Cybersecurity Innovation</p>
+              
+              <div class="chip-visual">
+                  <div class="chip-main">
+                      <div class="chip-circuit"></div>
+                      <div class="chip-glow"></div>
+                  </div>
+              </div>
+              <h2 class="hero-title">Revolutionizing Cybersecurity with Advanced Semiconductor Chips</h2>
+              <p class="hero-subtitle">Securing Military, Defense, and Civilian Systems for the Future</p>
+          </div>
+      </section>
+
+      <!-- Problem Statement Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">⚠️</div>
+              <h2 class="section-title">Problem Statement</h2>
+          </div>
+          <div class="glass-card">
+              <p style="font-size: 1.2rem; color: #e2e8f0; margin-bottom: 2rem; line-height: 1.6;">
+                  Cyberattacks threaten military and civilian systems. Current solutions fail due to:
+              </p>
+              <div class="problem-grid">
+                  <div class="problem-item">
+                      <div class="problem-icon">🎯</div>
+                      <h3 style="color: #ef4444; margin-bottom: 1rem;">Advanced Attacks</h3>
+                      <p style="color: #fca5a5;">Sophisticated threats bypassing traditional defenses</p>
+                  </div>
+                  <div class="problem-item">
+                      <div class="problem-icon">⏱️</div>
+                      <h3 style="color: #ef4444; margin-bottom: 1rem;">No Real-Time Detection</h3>
+                      <p style="color: #fca5a5;">Delayed response allowing damage to occur</p>
+                  </div>
+                  <div class="problem-item">
+                      <div class="problem-icon">🐌</div>
+                      <h3 style="color: #ef4444; margin-bottom: 1rem;">Inefficient Systems</h3>
+                      <p style="color: #fca5a5;">Slow, power-hungry, outdated solutions</p>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Solution Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">💎</div>
+              <h2 class="section-title">The Solution – Our Semiconductor Chip</h2>
+          </div>
+          <div class="glass-card">
+              <div class="solution-grid">
+                  <div class="solution-item">
+                      <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+                      <h3 style="color: #22c55e; margin-bottom: 1rem;">Advanced Security</h3>
+                      <p style="color: #86efac;">Real-time threat detection and neutralization</p>
+                  </div>
+                  <div class="solution-item">
+                      <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                      <h3 style="color: #22c55e; margin-bottom: 1rem;">High-Speed Response</h3>
+                      <p style="color: #86efac;">Instant reaction minimizing security risks</p>
+                  </div>
+                  <div class="solution-item">
+                      <div style="font-size: 3rem; margin-bottom: 1rem;">🔋</div>
+                      <h3 style="color: #22c55e; margin-bottom: 1rem;">Low Power Design</h3>
+                      <p style="color: #86efac;">Energy-efficient operation for sustainability</p>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Key Features Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">⭐</div>
+              <h2 class="section-title">Key Features</h2>
+          </div>
+          <div class="features-container">
+              <div class="feature-card">
+                  <div class="feature-header">
+                      <div class="feature-icon">🛡️</div>
+                      <h3 style="color: white; font-size: 1.3rem;">Real-time Cyber Threat Neutralization</h3>
+                  </div>
+                  <p style="color: #cbd5e1; line-height: 1.6;">
+                      Advanced AI-powered threat detection system that identifies and neutralizes cyber attacks in microseconds, providing unprecedented protection for critical infrastructure.
+                  </p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-header">
+                      <div class="feature-icon">⚡</div>
+                      <h3 style="color: white; font-size: 1.3rem;">High-Performance Execution</h3>
+                  </div>
+                  <p style="color: #cbd5e1; line-height: 1.6;">
+                      Ultra-fast processing capabilities delivering 10x faster response times than traditional security solutions while maintaining system stability and reliability.
+                  </p>
+              </div>
+              <div class="feature-card">
+                  <div class="feature-header">
+                      <div class="feature-icon">🔋</div>
+                      <h3 style="color: white; font-size: 1.3rem;">Optimized Low-Power Consumption</h3>
+                  </div>
+                  <p style="color: #cbd5e1; line-height: 1.6;">
+                      Revolutionary power management reducing energy consumption by 70% compared to existing solutions, enabling deployment in resource-constrained environments.
+                  </p>
+              </div>
+          </div>
+      </section>
+
+      <!-- Goals Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">🎯</div>
+              <h2 class="section-title">Goals</h2>
+          </div>
+          <div class="goals-container">
+              <div class="goal-card primary-goal">
+                  <h3 style="color: #3b82f6; font-size: 1.5rem; margin-bottom: 1rem;">Primary Goal</h3>
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+                  <h4 style="color: white; font-size: 1.3rem; margin-bottom: 1rem;">Maximum Cybersecurity</h4>
+                  <p style="color: #cbd5e1;">Achieve unprecedented levels of security protection for all connected systems and infrastructure.</p>
+              </div>
+              <div class="goal-card secondary-goal">
+                  <h3 style="color: #8b5cf6; font-size: 1.5rem; margin-bottom: 1rem;">Secondary Goal</h3>
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                  <h4 style="color: white; font-size: 1.3rem; margin-bottom: 1rem;">High Speed & Power Efficiency</h4>
+                  <p style="color: #cbd5e1;">Deliver optimal performance while maintaining minimal power consumption and maximum efficiency.</p>
+              </div>
+          </div>
+      </section>
+
+      <!-- Vision Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">🔮</div>
+              <h2 class="section-title">Vision</h2>
+          </div>
+          <div class="glass-card">
+              <div style="text-align: center; padding: 2rem;">
+                  <div style="font-size: 4rem; margin-bottom: 2rem;">🚀</div>
+                  <h3 style="color: white; font-size: 2rem; margin-bottom: 2rem;">Leading Innovation in Secure, Fast, Efficient Chips</h3>
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                      <div style="background: rgba(59, 130, 246, 0.1); padding: 2rem; border-radius: 15px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                          <div style="font-size: 2rem; margin-bottom: 1rem;">🏛️</div>
+                          <p style="color: #e2e8f0;">Safeguard military, defense, and civilian systems</p>
+                      </div>
+                      <div style="background: rgba(139, 92, 246, 0.1); padding: 2rem; border-radius: 15px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                          <div style="font-size: 2rem; margin-bottom: 1rem;">🔮</div>
+                          <p style="color: #e2e8f0;">Future-proof against evolving threats</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Academic Background Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">🎓</div>
+              <h2 class="section-title">Academic Background</h2>
+          </div>
+          <div class="glass-card">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                  <div style="background: rgba(59, 130, 246, 0.1); padding: 2rem; border-radius: 15px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                      <h3 style="color: #3b82f6; margin-bottom: 1rem; font-size: 1.3rem;">Current Education</h3>
+                      <p style="color: white; font-weight: 600; margin-bottom: 0.5rem;">O-Levels (Homeschooling)</p>
+                      <p style="color: #cbd5e1; margin-bottom: 1rem;">Specialized focus on Computer Science, Mathematics, and Physics</p>
+                      <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px;">
+                          <p style="color: #e2e8f0; font-size: 0.9rem;">Emphasis on semiconductor technology, quantum computing, and cybersecurity fundamentals</p>
+                      </div>
+                  </div>
+                  <div style="background: rgba(139, 92, 246, 0.1); padding: 2rem; border-radius: 15px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                      <h3 style="color: #8b5cf6; margin-bottom: 1rem; font-size: 1.3rem;">Research Focus</h3>
+                      <p style="color: white; font-weight: 600; margin-bottom: 0.5rem;">Semiconductor Innovation</p>
+                      <p style="color: #cbd5e1; margin-bottom: 1rem;">Advanced cybersecurity applications in chip design</p>
+                      <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px;">
+                          <p style="color: #e2e8f0; font-size: 0.9rem;">Independent research on real-time threat detection and low-power security systems</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Publications & Research Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">📄</div>
+              <h2 class="section-title">Research Publications</h2>
+          </div>
+          <div class="glass-card">
+              <div style="background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                  <h3 style="color: white; margin-bottom: 1rem; font-size: 1.4rem;">"Advanced Semiconductor Architecture for Real-Time Cybersecurity Applications"</h3>
+                  <p style="color: #94a3b8; margin-bottom: 1rem; font-style: italic;">Ahmad Hayat | Independent Research Paper | 2024</p>
+                  <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 1.5rem;">
+                      This paper presents a novel semiconductor chip architecture designed specifically for cybersecurity applications, featuring real-time threat detection capabilities, ultra-low power consumption, and high-speed response mechanisms suitable for military, defense, and civilian infrastructure protection.
+                  </p>
+                  <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                      <span style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Cybersecurity</span>
+                      <span style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Semiconductor Design</span>
+                      <span style="background: rgba(34, 197, 94, 0.2); color: #86efac; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">Real-Time Systems</span>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Target Customers Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">👥</div>
+              <h2 class="section-title">Target Applications</h2>
+          </div>
+          <div class="customers-grid">
+              <div class="customer-card">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">🪖</div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Military & Defense</h3>
+                  <p style="color: #cbd5e1;">Critical infrastructure protection and secure communications</p>
+              </div>
+              <div class="customer-card">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">🏛️</div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Government & National Security</h3>
+                  <p style="color: #cbd5e1;">Protecting sensitive data and national infrastructure</p>
+              </div>
+              <div class="customer-card">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">🏥</div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Civilian Infrastructure</h3>
+                  <p style="color: #cbd5e1;">Energy, healthcare, and transportation systems</p>
+              </div>
+              <div class="customer-card">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;">🏢</div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Private Enterprises</h3>
+                  <p style="color: #cbd5e1;">Corporate security and data protection solutions</p>
+              </div>
+          </div>
+      </section>
+
+      <!-- Future Competitors Section -->
+      <section class="section">
+          <div class="section-header">
+              <div class="section-icon">🏆</div>
+              <h2 class="section-title">Future Competitors</h2>
+          </div>
+          <div class="competitors-grid">
+              <div class="competitor-card">
+                  <div class="competitor-logo apple-logo">
+                      <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                      </svg>
+                  </div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Apple Inc.</h3>
+                  <p style="color: #cbd5e1;">Secure chips for AI & devices with advanced encryption capabilities and M-series processors</p>
+              </div>
+              <div class="competitor-card">
+                  <div class="competitor-logo intel-logo">
+                      <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M7.5 8.5h1.5v7h-1.5v-7zm2.5 0h1.5v7h-1.5v-7zm2.5 0h1.5v7h-1.5v-7zm2.5 0h1.5v7h-1.5v-7zm2.5 0h1.5v7h-1.5v-7z"/>
+                          <path d="M2 6v12h20V6H2zm18 10H4V8h16v8z"/>
+                      </svg>
+                  </div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Intel Corporation</h3>
+                  <p style="color: #cbd5e1;">Cybersecurity & HPC solutions with integrated threat protection and x86 architecture</p>
+              </div>
+              <div class="competitor-card">
+                  <div class="competitor-logo qualcomm-logo">
+                      <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                      </svg>
+                  </div>
+                  <h3 style="color: white; margin-bottom: 1rem;">Qualcomm Inc.</h3>
+                  <p style="color: #cbd5e1;">5G + IoT security expansion with edge computing protection and Snapdragon processors</p>
+              </div>
+          </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+          <div class="footer-content">
+              <p class="footer-quote">"Innovating the Future of Cybersecurity through Semiconductors"</p>
+              <p class="footer-author">By Ahmad Hayat</p>
+          </div>
+      </footer>
+
+      <script>
+          // Intersection Observer for animations
+          function setupIntersectionObserver() {
+              const sections = document.querySelectorAll('.section');
+              const observer = new IntersectionObserver((entries) => {
+                  entries.forEach(entry => {
+                      if (entry.isIntersecting) {
+                          entry.target.style.opacity = '1';
+                          entry.target.style.transform = 'translateY(0)';
+                      }
+                  });
+              }, { threshold: 0.1 });
+
+              sections.forEach(section => {
+                  observer.observe(section);
+              });
+          }
+
+          // Enhanced hover effects
+          function setupHoverEffects() {
+              const cards = document.querySelectorAll('.glass-card, .feature-card, .customer-card, .competitor-card');
+              
+              cards.forEach(card => {
+                  card.addEventListener('mouseenter', function() {
+                      this.style.transform = 'translateY(-10px) scale(1.02)';
+                  });
+                  
+                  card.addEventListener('mouseleave', function() {
+                      this.style.transform = 'translateY(0) scale(1)';
+                  });
+              });
+          }
+
+          // Dynamic glow effects
+          function setupDynamicGlow() {
+              setInterval(() => {
+                  const glowElements = document.querySelectorAll('.chip-main, .chip-glow');
+                  glowElements.forEach(element => {
+                      const intensity = 0.3 + Math.random() * 0.4;
+                      if (element.classList.contains('chip-main')) {
+                          element.style.boxShadow = `
+                              0 0 ${60 + Math.random() * 40}px rgba(59, 130, 246, ${intensity}),
+                              inset 0 0 ${60 + Math.random() * 40}px rgba(255, 255, 255, 0.1)
+                          `;
+                      }
+                  });
+              }, 2000);
+          }
+
+          // Initialize all effects
+          document.addEventListener('DOMContentLoaded', function() {
+              setupIntersectionObserver();
+              setupHoverEffects();
+              setupDynamicGlow();
+              
+              // Add smooth scrolling
+              document.documentElement.style.scrollBehavior = 'smooth';
+          });
+      </script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97017238b0f93e50',t:'MTc1NTM1MjcwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  </html>
